@@ -1,0 +1,35 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Audio data & generated datasets (keep repository lightweight)
+data/raw/
+data/processed/
+data/uploads/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Trained models & exports
+models/*.joblib
+models/*.pkl
+exports/
+reports/
+*.pdf
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,6 +1,6 @@
-# CBSE Class 11 Artificial Intelligence (Code 843) Project Report
+# CBSE Class 11 Artificial Intelligence (Code 843) Capstone Project
 
-## Project Title: Bioacoustics Environmental Analysis System
+## Project Title: Bioacoustics 
 **SDG Alignment:** UN Sustainable Development Goal 15 — *Life on Land*
 
 ---
@@ -65,4 +65,4 @@ A 9-page interactive **Streamlit** dashboard (`app.py`) provides:
 2. **Silence ≠ disturbance:** Silent recordings are explicitly flagged and never classified as ecological harm.
 3. **Masking & broadband noise:** Wind, rain, and traffic can distort ADI, AEI, BI, and BirdNET confidence.
 4. **Model bias:** Pretrained BirdNET coverage varies by region and species. Custom ML models depend on dataset balance and recording hardware.
-5. **Privacy:** Avoid recording private human conversations in public or school settings without consent.
+5. **Privacy:** Recordings of people without their consent is unethical and illegal so please avoid it.

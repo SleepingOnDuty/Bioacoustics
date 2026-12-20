@@ -1,0 +1,101 @@
+How to Run This Project (Simple Guide)
+
+Follow these steps in order using **Windows PowerShell**.
+
+---
+
+## Part 1 — First-Time Setup (Do This Only Once)
+
+### Step 1: Install Python 3.11 (64-bit)
+1. Go to: https://www.python.org/downloads/release/python-3119/
+2. Scroll down and download **Windows installer (64-bit)**.
+3. Open it and check **"Add Python to PATH"** before clicking Install.
+
+*(Why 3.11? Because `tensorflow` and `birdnetlib` don't work on Python 3.14 yet.)*
+
+### Step 2: Open PowerShell in the project folder
+Open PowerShell and run:
+```powershell
+cd <YOUR GIT FOLDER DIRECTORY HERE>
+```
+
+### Step 3: Create a virtual environment (`.venv`)
+```powershell
+py -3.11 -m venv .venv
+```
+
+### Step 4: Turn it on
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+You should see `(.venv)` at the start of the line.
+
+*(If Windows blocks this with an "execution policy" error, run this once and try again:)*
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+### Step 5: Install all libraries
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+Wait a few minutes for TensorFlow, BirdNET, Librosa, and Streamlit to finish downloading.
+
+### Step 6 (Optional): Install `ffmpeg` for MP3 files
+Skip this if you only use `.wav` files. If you want `.mp3` / `.m4a` files to work:
+```powershell
+winget install Gyan.FFmpeg
+```
+Then close and reopen PowerShell.
+
+---
+
+## Part 2 — Run the Tests (Quick Check)
+
+With `(.venv)` active:
+```powershell
+pytest
+```
+All tests should pass in green.
+
+---
+
+## Part 3 — Start the App
+
+With `(.venv)` active:
+```powershell
+streamlit run app.py
+```
+Your browser will open automatically (at `http://localhost:8501`).
+
+To stop the app later, go back to PowerShell and press **`Ctrl + C`**.
+
+---
+
+## Part 4 — Running It Next Time (Short Version)
+
+Every time you open your PC later, you only need these 3 lines:
+```powershell
+cd <YOUR FILE DIRECTORY HERE>.\.venv\Scripts\Activate.ps1
+streamlit run app.py
+```
+
+---
+
+## Part 5 (Optional) — Dataset for Custom ML (Page 6)
+
+If you want to train your own soundscape classifier on **6. Model Training**:
+```powershell
+python scripts/prepare_esc50.py --extract-features
+```
+This creates `data/processed/esc50_features.csv`. Upload that file on Page 6 of the app.
+
+---
+
+## Quick Fixes for Common Errors
+
+- **`py` is not recognized:** Reinstall Python 3.11 and make sure **py launcher / Add to PATH** is checked.
+- **BirdNET takes long the first time:** Normal! On the first run, `birdnetlib` downloads its pretrained model weights (needs internet).
+- **MP3 fails to load:** Run `winget install Gyan.FFmpeg`, reopen PowerShell, and try again — or convert your file to `.wav`.
+- **Microphone button missing:** Run `pip install --upgrade streamlit` inside `.venv`.

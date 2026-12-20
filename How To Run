@@ -1,101 +1,239 @@
-How to Run This Project (Simple Guide)
+How to Run the Project – A Simple Step-by-Step Guide
 
-Follow these steps in order using **Windows PowerShell**.
+Follow the steps below to set up and run the Bioacoustics project on your Windows computer. You don't need any advanced technical knowledge, just follow the instructions in the given order.
 
----
+Part 1 – Setting Up the Project (First-Time Setup)
 
-## Part 1 — First-Time Setup (Do This Only Once)
+You only need to complete these steps once when setting up the project for the first time.
 
-### Step 1: Install Python 3.11 (64-bit)
-1. Go to: https://www.python.org/downloads/release/python-3119/
-2. Scroll down and download **Windows installer (64-bit)**.
-3. Open it and check **"Add Python to PATH"** before clicking Install.
+Step 1: Install Python 3.11 (64-bit)
 
-*(Why 3.11? Because `tensorflow` and `birdnetlib` don't work on Python 3.14 yet.)*
+First, we need to install Python because the project is built using Python and several of its libraries.
 
-### Step 2: Open PowerShell in the project folder
-Open PowerShell and run:
-```powershell
+Visit the Python 3.11.9 download page.
+Scroll down and download Windows installer (64-bit).
+Open the downloaded file.
+Make sure you tick the Add Python to PATH option.
+Click on Install and wait for the installation to finish.
+
+Why Python 3.11?
+
+The project uses libraries such as TensorFlow and BirdNET, which have compatibility requirements. Python 3.11 is used to provide a suitable environment for these dependencies.
+
+Step 2: Open PowerShell in the Project Folder
+
+Once Python is installed, open Windows PowerShell.
+
+You now need to move to the folder where you have saved or cloned the Bioacoustics project.
+
+Enter the following command, replacing the path with your actual project folder location:
+
+powershell
 cd <YOUR GIT FOLDER DIRECTORY HERE>
-```
 
-### Step 3: Create a virtual environment (`.venv`)
-```powershell
+
+Press Enter to move into the project folder.
+
+Step 3: Create a Virtual Environment
+
+Before installing the project libraries, it is a good idea to create a separate Python environment.
+
+This keeps all the libraries required by this project organised and prevents them from interfering with other Python projects on your computer.
+
+Run:
+
+powershell
 py -3.11 -m venv .venv
-```
 
-### Step 4: Turn it on
-```powershell
+
+This will create a folder named .venv inside your project directory.
+
+Step 4: Activate the Virtual Environment
+
+Now activate the environment using:
+
+powershell
 .\.venv\Scripts\Activate.ps1
-```
-You should see `(.venv)` at the start of the line.
 
-*(If Windows blocks this with an "execution policy" error, run this once and try again:)*
-```powershell
+
+If everything works correctly, you will see (.venv) at the beginning of your PowerShell command line.
+
+This means your virtual environment is active.
+
+What if Windows shows an execution policy error?
+
+Sometimes Windows prevents PowerShell from running activation scripts. If this happens, enter the following command:
+
+powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
 
-### Step 5: Install all libraries
-```powershell
+
+Confirm the change if prompted, then try activating the environment again.
+
+Step 5: Install the Required Libraries
+
+The project uses several Python libraries for audio processing, bird identification, machine learning, and the Streamlit dashboard.
+
+Instead of installing them one by one, all the required libraries are listed in the requirements.txt file.
+
+First, upgrade pip:
+
+powershell
 python -m pip install --upgrade pip
+
+
+Then install the project dependencies:
+
+powershell
 pip install -r requirements.txt
-```
-Wait a few minutes for TensorFlow, BirdNET, Librosa, and Streamlit to finish downloading.
 
-### Step 6 (Optional): Install `ffmpeg` for MP3 files
-Skip this if you only use `.wav` files. If you want `.mp3` / `.m4a` files to work:
-```powershell
+
+This may take a few minutes because some libraries, such as TensorFlow, BirdNET, Librosa, and Streamlit, can take some time to download and install.
+
+Wait until the installation is complete before moving to the next step.
+
+Step 6: Install FFmpeg (Optional)
+
+If you only plan to use WAV audio files, you can skip this step.
+
+However, if you want to work with MP3 or M4A recordings, installing FFmpeg is recommended because it helps the application handle different audio formats.
+
+Run:
+
+powershell
 winget install Gyan.FFmpeg
-```
-Then close and reopen PowerShell.
 
----
 
-## Part 2 — Run the Tests (Quick Check)
+After installation, close PowerShell and open it again so Windows can recognise FFmpeg.
 
-With `(.venv)` active:
-```powershell
+Part 2 – Check Whether Everything Is Working
+
+Before opening the application, it is a good idea to run the project's tests.
+
+Make sure your virtual environment is active (you should see (.venv) in PowerShell).
+
+Now enter:
+
+powershell
 pytest
-```
-All tests should pass in green.
 
----
 
-## Part 3 — Start the App
+This runs the available tests and checks whether different parts of the project are working correctly.
 
-With `(.venv)` active:
-```powershell
+If all the tests pass, you should see successful results in the terminal.
+
+Part 3 – Launch the Bioacoustics Application
+
+Now comes the main part!
+
+Once the setup is complete and your virtual environment is active, run:
+
+powershell
 streamlit run app.py
-```
-Your browser will open automatically (at `http://localhost:8501`).
 
-To stop the app later, go back to PowerShell and press **`Ctrl + C`**.
 
----
+Streamlit will start the application and usually open it automatically in your default web browser.
 
-## Part 4 — Running It Next Time (Short Version)
+You can access the dashboard at:
 
-Every time you open your PC later, you only need these 3 lines:
-```powershell
-cd <YOUR FILE DIRECTORY HERE>.\.venv\Scripts\Activate.ps1
+http://localhost:8501
+
+You can now explore the different sections of the Bioacoustics project, upload environmental recordings, identify bird sounds, analyse biodiversity, and test the machine learning models.
+
+To close the application: Return to PowerShell and press Ctrl + C.
+
+Part 4 – How to Run the Project Again Later
+
+You don't have to repeat the entire installation process every time you want to use the project.
+
+Once everything has been installed, simply open PowerShell and run these three commands:
+
+1. Move to your project folder:
+
+powershell
+cd <YOUR PROJECT FOLDER DIRECTORY HERE>
+
+
+2. Activate the virtual environment:
+
+powershell
+.\.venv\Scripts\Activate.ps1
+
+
+3. Start the application:
+
+powershell
 streamlit run app.py
-```
 
----
 
-## Part 5 (Optional) — Dataset for Custom ML (Page 6)
+That's it! Your Bioacoustics dashboard should be ready to use.
 
-If you want to train your own soundscape classifier on **6. Model Training**:
-```powershell
+Part 5 – Preparing the Dataset for Custom Machine Learning (Optional)
+
+If you want to train and test your own environmental sound classification models using the Model Training section (Page 6), you first need to prepare the ESC-50 dataset.
+
+The project includes a Python script that handles this preparation and extracts the required audio features.
+
+Run:
+
+powershell
 python scripts/prepare_esc50.py --extract-features
-```
-This creates `data/processed/esc50_features.csv`. Upload that file on Page 6 of the app.
 
----
 
-## Quick Fixes for Common Errors
+After the script finishes, it creates a file named:
 
-- **`py` is not recognized:** Reinstall Python 3.11 and make sure **py launcher / Add to PATH** is checked.
-- **BirdNET takes long the first time:** Normal! On the first run, `birdnetlib` downloads its pretrained model weights (needs internet).
-- **MP3 fails to load:** Run `winget install Gyan.FFmpeg`, reopen PowerShell, and try again — or convert your file to `.wav`.
-- **Microphone button missing:** Run `pip install --upgrade streamlit` inside `.venv`.
+data/processed/esc50_features.csv
+
+You can then upload this CSV file on Page 6 of the Streamlit application to train your custom machine learning models.
+
+This step is optional if you only want to explore the other features of the application.
+
+Quick Solutions to Common Problems
+
+Here are a few issues you might face while setting up or running the project, along with their possible solutions.
+
+1. 'py' is not recognised as a command
+
+This usually means Python or the Python launcher was not added correctly during installation.
+
+Reinstall Python 3.11.
+Make sure the Python launcher and Add Python to PATH options are enabled.
+Restart PowerShell and try again.
+
+2. BirdNET takes a long time to start
+
+Don't worry if BirdNET takes longer than expected the first time.
+
+The birdnetlib library may need to download the pretrained model files before it can identify bird sounds. This requires an internet connection. Later runs may be faster because the model files are already downloaded.
+
+3. MP3 files are not loading
+
+This may happen if FFmpeg is missing.
+
+Try installing it using:
+
+powershell
+winget install Gyan.FFmpeg
+
+
+Restart PowerShell and try uploading the audio again.
+
+Alternatively, you can convert your recording into WAV format and upload it.
+
+4. The microphone input option is missing
+
+Make sure Streamlit is updated inside your virtual environment:
+
+powershell
+pip install --upgrade streamlit
+
+
+Restart the application after the installation.
+
+You're Ready!
+
+Once you have completed these steps, your Bioacoustics project should be ready to run.
+
+You can now start exploring environmental sounds, identifying bird calls, studying acoustic diversity, analysing noise levels, and experimenting with machine learning.
+
+Happy Exploring! Let's use Artificial Intelligence to understand and protect the natural world.
